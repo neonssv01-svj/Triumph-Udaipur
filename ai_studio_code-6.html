@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en" class="gate-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triumph Udaipur | Authorised Dealership &amp; Service — Shobhagpura 100 FT Road</title>
+  <meta name="description" content="Triumph Udaipur — Authorised Triumph Motorcycles Dealership & Service Centre at Shobhagpura 100 FT Road, Udaipur 313001. Book Test Drive, Service & Enquire Online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #050506;
+      --bg-charcoal: #0c0c0f;
+      --bg-card: rgba(16, 16, 20, 0.86);
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --white: #ffffff;
+      --silver: #d4d4d8;
+      --muted: #8e8e98;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    html.gate-locked,
+    body.gate-locked {
+      overflow: hidden !important;
+      height: 100vh !important;
+      touch-action: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.07), transparent 55%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.9) 100%);
+    }
+
+    /* ================= ENTRY GATE ================= */
+    #entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #030304;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    #entry-gate.gate-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .headlight-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 35%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 6;
+      transition: opacity 0.3s ease;
+    }
+
+    #entry-gate.flash-active .headlight-flash { opacity: 1; }
+
+    .gate-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(180deg, #0e0e11 0%, #050506 50%, #0b0b0e 100%);
+      transition: transform 1.3s cubic-bezier(0.77, 0, 0.175, 1);
+      overflow: hidden;
+    }
+
+    .gate-door::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 32px);
+    }
+
+    .gate-door-left { left: 0; border-right: 1px solid rgba(255, 255, 255, 0.35); }
+    .gate-door-right { right: 0; border-left: 1px solid rgba(255, 255, 255, 0.35); }
+    #entry-gate.gate-open .gate-door-left { transform: translateX(-106%); }
+    #entry-gate.gate-open .gate-door-right { transform: translateX(106%); }
+
+    .gate-stripe {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: translateY(-50%);
+    }
+
+    .gate-console {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 540px;
+      width: 92%;
+      background: rgba(8, 8, 10, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 24px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.95);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #entry-gate.gate-open .gate-console { transform: scale(1.1); opacity: 0; }
+
+    .gate-logo-svg {
+      width: 98px;
+      height: auto;
+      margin-bottom: 0.7rem;
+      filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.25));
+      animation: crestFloat 3.5s ease-in-out infinite;
+    }
+
+    @keyframes crestFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+    .gate-kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver); margin-bottom: 0.25rem; }
+    .gate-title { font-size: clamp(2.3rem, 6vw, 3.7rem); line-height: 0.95; margin-bottom: 0.5rem; }
+    .gate-address { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5; }
+
+    .ignition-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.3rem; }
+    .ignition-ring {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(255,255,255,0.95) 0deg, rgba(255,255,255,0.12) 120deg, rgba(255,255,255,0.85) 240deg, rgba(255,255,255,0.1) 360deg);
+      animation: spinSlow 4.5s linear infinite;
+    }
+    .ignition-ring.revving { animation: spinFast 0.28s linear infinite; box-shadow: 0 0 40px rgba(255, 255, 255, 0.65); }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinFast { to { transform: rotate(360deg); } }
+
+    .ignition-btn {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      background: radial-gradient(circle at 30% 25%, #242429, #070709);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: inset 0 2px 14px rgba(255, 255, 255, 0.16), 0 12px 35px rgba(0, 0, 0, 0.9);
+      transition: transform 0.25s ease;
+    }
+    .ignition-btn:hover { transform: scale(1.05); }
+    .ignition-btn:active { transform: scale(0.96); }
+    .ignition-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.28rem; letter-spacing: 0.1em; }
+    .ignition-sub { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--silver); font-weight: 700; }
+
+    .gate-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 0.76rem; color: var(--silver); }
+    .gate-meta span { background: rgba(255, 255, 255, 0.05); padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .gate-skip { margin-top: 0.9rem; background: none; border: none; color: var(--muted); font-size: 0.76rem; cursor: pointer; text-decoration: underline; }
+
+    /* ================= MAIN SITE WRAPPER ================= */
+    #main-site {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.975);
+      pointer-events: none;
+      transition: opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, visibility 0.9s ease;
+    }
+
+    #main-site.site-revealed { opacity: 1; visibility: visible; transform: scale(1); pointer-events: auto; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ================= TOP STRIP & NAVBAR ================= */
+    .timing-strip {
+      background: #0b0b0e;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.5rem 0.9rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--silver);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-weight: 800; font-size: 0.68rem; letter-spacing: 0.08em; background: #fff; color: #050506; }
+    .dot-pulse { width: 7px; height: 7px; border-radius: 50%; background: #050506; animation: pulse 1.4s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.4); } }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 6, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container { max-width: 1320px; margin: 0 auto; padding: 0.7rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-logo-svg { width: 44px; height: auto; display: block; }
+    .brand-text strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.08em; line-height: 1; }
+    .brand-text span { font-size: 0.64rem; color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+
+    .nav-links { display: flex; align-items: center; gap: 1.3rem; list-style: none; }
+    .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn::after { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); transition: left 0.55s ease; }
+    .btn:hover::after { left: 140%; }
+    .btn-white { background: #ffffff; color: #050506; }
+    .btn-white:hover { background: #e4e4e7; transform: translateY(-2px); }
+    .btn-outline { background: rgba(255, 255, 255, 0.05); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.14); border-color: #ffffff; transform: translateY(-2px); }
+    .btn-charcoal { background: #18181c; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-charcoal:hover { background: #27272d; border-color: rgba(255, 255, 255, 0.45); transform: translateY(-2px); }
+    .btn-sm { padding: 0.46rem 0.82rem; font-size: 0.76rem; border-radius: 8px; }
+
+    /* ================= SECTIONS & HERO ================= */
+    .section { max-width: 1320px; margin: 0 auto; padding: 3.8rem 1.2rem; }
+    .hero { padding-top: 2.5rem; padding-bottom: 3rem; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 2.2rem; align-items: center; }
+    .hero-eyebrow { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.22); color: var(--white); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.93; margin-bottom: 1rem; }
+    .chrome-text { background: linear-gradient(180deg, #ffffff 20%, #a1a1aa 85%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--silver); font-size: 0.98rem; max-width: 600px; margin-bottom: 1.6rem; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.9rem 1rem; backdrop-filter: blur(12px); }
+    .stat-card strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; line-height: 1; }
+    .stat-card span { font-size: 0.74rem; color: var(--muted); }
+
+    .hero-showcase { position: relative; border-radius: 20px; padding: 8px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.04)); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85); }
+    .hero-showcase-inner { position: relative; border-radius: 14px; overflow: hidden; background: #0b0b0e; aspect-ratio: 4 / 3; }
+    .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+    .hero-float-badge { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(5, 5, 6, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 0.75rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hero-float-badge strong { display: block; font-size: 0.86rem; }
+    .hero-float-badge span { font-size: 0.72rem; color: var(--silver); }
+
+    /* ================= BIKES COLLECTION ================= */
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.8rem; }
+    .section-tag { color: var(--silver); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.18em; display: block; margin-bottom: 0.3rem; }
+    .section-head h2 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 0.95; }
+
+    .filter-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; margin-bottom: 1.8rem; padding: 0.8rem 1rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .filter-btn { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: var(--silver); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+    .filter-btn.active, .filter-btn:hover { background: #ffffff; color: #050506; border-color: #ffffff; }
+    .sort-select { background: #0c0c0f; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.46rem 0.85rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
+
+    .bikes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem; }
+    .bike-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; transition: var(--transition); }
+    .bike-card:hover { transform: translateY(-6px); border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8); }
+
+    .bike-media { position: relative; height: 220px; background: #141418; overflow: hidden; border-bottom: 1px solid var(--border-subtle); }
+    .bike-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bike-card:hover .bike-media img { transform: scale(1.06); }
+
+    .bike-category-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(5, 5, 6, 0.85); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ffffff; }
+    .bike-color-dot { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(5, 5, 6, 0.85); font-size: 0.66rem; color: var(--silver); border: 1px solid rgba(255, 255, 255, 0.14); }
+
+    .bike-body { padding: 1.2rem; display: flex; flex-direction: column; flex: 1; }
+    .bike-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 0.4rem; }
+    .bike-title-row h3 { font-size: 1.75rem; line-height: 1; }
+    .price-box { text-align: right; }
+    .price-label { display: block; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .price-value { font-size: 1.2rem; font-weight: 800; color: #ffffff; white-space: nowrap; }
+    .bike-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; }
+
+    .bike-specs-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 1rem; }
+    .spec-pill { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 0.42rem; text-align: center; }
+    .spec-pill small { display: block; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; }
+    .spec-pill strong { font-size: 0.78rem; color: #f4f4f5; }
+
+    .bike-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .bike-actions .btn-full { grid-column: span 2; }
+
+    /* ================= SERVICE & GALLERY ================= */
+    .split-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; align-items: center; background: linear-gradient(145deg, rgba(20, 20, 24, 0.92), rgba(8, 8, 10, 0.96)); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 1.6rem; }
+    .service-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .service-photo-card { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); background: #0a0a0c; aspect-ratio: 4 / 3; position: relative; }
+    .service-photo-card.tall { grid-column: span 2; aspect-ratio: 16 / 9; }
+    .service-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-caption { position: absolute; bottom: 8px; left: 8px; padding: 4px 9px; border-radius: 6px; background: rgba(5, 5, 6, 0.86); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.68rem; font-weight: 700; color: #ffffff; }
+
+    .service-list { list-style: none; display: grid; gap: 0.7rem; margin: 1.2rem 0 1.5rem; }
+    .service-list li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--silver); }
+    .check-badge { width: 20px; height: 20px; border-radius: 50%; background: #ffffff; color: #050506; display: grid; place-items: center; font-size: 0.72rem; font-weight: 900; flex-shrink: 0; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.9rem; }
+    .gallery-item { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-subtle); background: #0c0c0f; min-height: 220px; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .g-span-6 { grid-column: span 6; }
+    .g-span-3 { grid-column: span 3; }
+
+    .action-hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .hub-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .hub-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 0.9rem; }
+    .hub-card h3 { font-size: 1.8rem; margin-bottom: 0.35rem; }
+    .hub-card p { color: var(--muted); font-size: 0.86rem; margin-bottom: 1.2rem; }
+
+    /* ================= FOOTER ================= */
+    footer { border-top: 1px solid var(--border-subtle); background: #040405; padding: 3rem 1.2rem 2rem; }
+    .footer-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1.1fr 1fr 1fr; gap: 1.8rem; margin-bottom: 2rem; }
+    .footer-col h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+    .footer-col p, .footer-col li, .footer-col a { font-size: 0.84rem; color: var(--muted); text-decoration: none; list-style: none; margin-bottom: 0.4rem; display: block; }
+    .footer-col a:hover { color: #ffffff; }
+    .footer-bottom { max-width: 1320px; margin: 0 auto; padding-top: 1.3rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; font-size: 0.76rem; color: #71717a; }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 0.9rem; }
+    .modal-backdrop.active { display: flex; }
+    .modal-box { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #0d0d10; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 20px; padding: 1.5rem; position: relative; }
+    .modal-box.wide { max-width: 780px; }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label { font-size: 0.72rem; font-weight: 700; color: var(--silver); text-transform: uppercase; }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; padding: 0.65rem 0.8rem; color: #fff; font-family: inherit; font-size: 0.88rem; }
+    .form-group select option { background: #0d0d10; color: #fff; }
+
+    .ticket-box { text-align: center; padding: 1.2rem; background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.45); border-radius: 14px; margin-top: 1rem; }
+    .ticket-id { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.1em; }
+
+    .floating-cta { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: flex; gap: 8px; }
+
+    .photo-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 1rem; }
+    .photo-slot { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 0.6rem; font-size: 0.72rem; }
+    .photo-slot label { display: block; font-weight: 700; margin-bottom: 4px; }
+    .photo-slot input[type="file"] { width: 100%; font-size: 0.68rem; color: var(--silver); }
+
+    @media (max-width: 980px) {
+      .hero, .split-panel, .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .action-hub { grid-template-columns: 1fr; }
+      .g-span-6, .g-span-3 { grid-column: span 12; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats, .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .bikes-grid { grid-template-columns: 1fr; }
+      .nav-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body class="gate-locked">
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-vignette"></div>
+
+  <!-- ================= SHOWROOM ENTRY GATE ================= -->
+  <div id="entry-gate">
+    <div class="headlight-flash"></div>
+    <div class="gate-door gate-door-left"><div class="gate-stripe"></div></div>
+    <div class="gate-door gate-door-right"><div class="gate-stripe"></div></div>
+
+    <div class="gate-console">
+      <svg class="gate-logo-svg" viewBox="0 0 320 265" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Triumph Logo">
+        <path d="M22 14 C10 14, 4 24, 11 36 L146 248 C153 259, 167 259, 174 248 L309 36 C316 24, 310 14, 298 14 Z" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+        <text x="160" y="69" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="4">TRIUMPH</text>
+        <path d="M90 61 Q160 112 246 47" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <path d="M62 96 L142 96 L142 208 L120 186 L120 114 L74 114 Z" fill="#FFFFFF"/>
+        <path d="M77 126 L116 112 L116 125 L84 138 Z" fill="#FFFFFF"/>
+        <path d="M258 96 L178 96 L178 208 L200 186 L200 114 L246 114 Z" fill="#FFFFFF"/>
+        <path d="M243 126 L204 112 L204 125 L236 138 Z" fill="#FFFFFF"/>
+      </svg>
+
+      <div class="gate-kicker">Authorised Dealership &amp; Service Hub</div>
+      <h1 class="gate-title">TRIUMPH UDAIPUR</h1>
+      <p class="gate-address">
+        Shobhagpura 100 FT Road, Opp. HP Petrol Pump, Near Zepto Warehouse, Udaipur 313001<br/>
+        Ignite to open the showroom gates and explore our motorcycle collection.
+      </p>
+
+      <div class="ignition-wrap">
+        <div class="ignition-ring" id="ignition-ring"></div>
+        <button class="ignition-btn" id="enter-showroom-btn">
+          <span style="font-size: 1.4rem;">⏻</span>
+          <span class="ignition-label">IGNITE &amp; ENTER</span>
+          <span class="ignition-sub">Open Showroom</span>
+        </button>
+      </div>
+
+      <div class="gate-meta">
+        <span>🕙 Mon – Sun: 10:00 AM – 7:00 PM</span>
+        <span>🏍️ 9 Iconic Models</span>
+      </div>
+      <button class="gate-skip" id="skip-gate-btn">Enter showroom quietly →</button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN WEBSITE ================= -->
+  <div id="main-site">
+
+    <div class="timing-strip">
+      <span id="live-status-pill" class="live-pill"><span class="dot-pulse"></span> CHECKING HOURS</span>
+      <span><strong>OPEN MON – SUN: 10:00 AM – 7:00 PM</strong></span>
+      <span>📍 Shobhagpura 100 FT Road, Opp. HP Petrol Pump, Near Zepto Warehouse, Udaipur 313001</span>
+    </div>
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#top" class="brand">
+          <svg class="brand-logo-svg" viewBox="0 0 320 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 14 C10 14, 4 24, 11 36 L146 248 C153 259, 167 259, 174 248 L309 36 C316 24, 310 14, 298 14 Z" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
+            <text x="160" y="69" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="4">TRIUMPH</text>
+            <path d="M90 61 Q160 112 246 47" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M62 96 L142 96 L142 208 L120 186 L120 114 L74 114 Z" fill="#FFFFFF"/>
+            <path d="M77 126 L116 112 L116 125 L84 138 Z" fill="#FFFFFF"/>
+            <path d="M258 96 L178 96 L178 208 L200 186 L200 114 L246 114 Z" fill="#FFFFFF"/>
+            <path d="M243 126 L204 112 L204 125 L236 138 Z" fill="#FFFFFF"/>
+          </svg>
+          <div class="brand-text">
+            <strong>TRIUMPH UDAIPUR</strong>
+            <span>For The Ride • Shobhagpura</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#motorcycles">Bikes (9)</a></li>
+          <li><a href="#service-bay">Service Bays</a></li>
+          <li><a href="#showroom-gallery">Showroom</a></li>
+          <li><a href="#action-hub">Bookings</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-charcoal btn-sm" onclick="openBookingModal('service')">Book a Service</button>
+          <button class="btn btn-white btn-sm" onclick="openBookingModal('testdrive')">Book Test Drive</button>
+          <button class="btn btn-outline btn-sm" onclick="openBookingModal('enquiry')">Enquire Now</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="section hero" id="top">
+      <div class="reveal in-view">
+        <div class="hero-eyebrow">FOR THE RIDE • SHOBHAGPURA 100 FT ROAD, UDAIPUR</div>
+        <h1>PURE BRITISH <span class="chrome-text">LEGEND</span> IN UDAIPUR</h1>
+        <p>
+          Welcome to <strong>Triumph Udaipur</strong>. Explore all 9 Modern Classics, Café Racer, Flat Tracker, Roadster &amp; Scrambler motorcycles with official Ex-Showroom pricing and instant WhatsApp booking. Open <strong>Monday – Sunday, 10:00 AM – 7:00 PM</strong>.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#motorcycles" class="btn btn-white">Explore Bikes Collection ↓</a>
+          <button class="btn btn-outline" onclick="openBookingModal('testdrive')">Book a Test Drive</button>
+          <button class="btn btn-charcoal" onclick="openBookingModal('service')">Book a Service</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card"><strong>9 MODELS</strong><span>From ₹2,10,158 Ex-Showroom</span></div>
+          <div class="stat-card"><strong>10 AM – 7 PM</strong><span>Open Monday to Sunday</span></div>
+          <div class="stat-card"><strong>313001</strong><span>Shobhagpura 100 FT Road</span></div>
+        </div>
+      </div>
+
+      <div class="hero-showcase reveal in-view">
+        <div class="hero-showcase-inner">
+          <img
+            src="images/showroom-front.jpg"
+            data-photo-key="showroom-front"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_1000/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg"
+            data-fallback-label="TRIUMPH UDAIPUR"
+            data-fallback-sub="Shobhagpura 100 FT Road, Udaipur 313001"
+            alt="Triumph Udaipur Showroom"
+            onerror="handleImgError(this)"
+          />
+          <div class="hero-float-badge">
+            <div>
+              <strong>Triumph Udaipur Showroom</strong>
+              <span>Opp. HP Petrol Pump, Near Zepto Warehouse</span>
+            </div>
+            <button class="btn btn-white btn-sm" onclick="openBookingModal('enquiry')">Enquire Now</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bikes Collection -->
+    <section class="section" id="motorcycles">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">Official Ex-Showroom Pricing • Udaipur</span>
+          <h2>BIKES COLLECTION</h2>
+        </div>
+        <p style="color: var(--muted); max-width: 440px; font-size: 0.88rem;">
+          Click any motorcycle for specifications, EMI calculator, WhatsApp test drive booking, or instant enquiry.
+        </p>
+      </div>
+
+      <div class="filter-controls reveal">
+        <div class="filter-pills">
+          <button class="filter-btn active" onclick="filterBikes('all', this)">All 9 Bikes</button>
+          <button class="filter-btn" onclick="filterBikes('bonneville', this)">Bonneville Classics</button>
+          <button class="filter-btn" onclick="filterBikes('roadster', this)">Speed, Thruxton &amp; Tracker</button>
+          <button class="filter-btn" onclick="filterBikes('scrambler', this)">Scramblers (X / XC)</button>
+        </div>
+
+        <select class="sort-select" id="sort-bikes" onchange="renderBikes()">
+          <option value="featured">Sort: Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="bikes-grid" id="bikes-grid"></div>
+    </section>
+
+    <!-- Service Section -->
+    <section class="section" id="service-bay">
+      <div class="split-panel reveal">
+        <div class="service-photo-grid">
+          <div class="service-photo-card tall">
+            <img
+              src="images/service-bays.jpg"
+              data-photo-key="service-bays"
+              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_1000/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/high%20spec/speed-400-my24-r2r-spec-fw-hero-1920x768.jpg"
+              data-fallback-label="TRIUMPH SERVICE BAYS"
+              data-fallback-sub="Precision Service & Genuine Parts"
+              alt="Triumph Udaipur Service Bays"
+              onerror="handleImgError(this)"
+            />
+            <span class="photo-caption">Triumph Udaipur Authorised Service Bays</span>
+          </div>
+          <div class="service-photo-card">
+            <img
+              src="images/showroom-lounge.jpg"
+              data-photo-key="showroom-lounge"
+              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/v1/Modern_Classics_Family_MY26_25751_JP_r5cy3z.jpg"
+              data-fallback-label="SHOWROOM LOUNGE"
+              data-fallback-sub="For The Ride"
+              alt="Customer Lounge"
+              onerror="handleImgError(this)"
+            />
+            <span class="photo-caption">Customer Lounge</span>
+          </div>
+          <div class="service-photo-card">
+            <img
+              src="images/showroom-posters.jpg"
+              data-photo-key="showroom-posters"
+              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/v1/TR_Series_Family_MY26_12840_JP_oyqtxf.jpg"
+              data-fallback-label="PRECISION CARE"
+              data-fallback-sub="Genuine Triumph Parts"
+              alt="Workshop Care"
+              onerror="handleImgError(this)"
+            />
+            <span class="photo-caption">Precision Care</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-tag">Mon – Sun • 10:00 AM – 7:00 PM</span>
+          <h2 style="font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 0.96; margin-bottom: 0.75rem;">
+            BOOK A SERVICE IN UDAIPUR
+          </h2>
+          <p style="color: var(--silver); font-size: 0.92rem;">
+            Factory-trained Triumph technicians, dedicated hydraulic service bays, genuine OEM spares, and ECU diagnostics at Shobhagpura 100 FT Road.
+          </p>
+
+          <ul class="service-list">
+            <li><span class="check-badge">✓</span> Periodic Maintenance &amp; First Free Service</li>
+            <li><span class="check-badge">✓</span> Genuine Triumph Accessories &amp; Luggage Fitment</li>
+            <li><span class="check-badge">✓</span> Official ECU Diagnostics &amp; Warranty Support</li>
+            <li><span class="check-badge">✓</span> Open Monday – Sunday (10:00 AM – 7:00 PM)</li>
+          </ul>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
+            <button class="btn btn-white" onclick="openBookingModal('service')">Book a Service on WhatsApp</button>
+            <button class="btn btn-outline" onclick="openBookingModal('enquiry', '', 'Service / Spares Enquiry')">Enquire Service Team</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="showroom-gallery">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">For The Ride • Udaipur</span>
+          <h2>SHOWROOM &amp; RIDING CULTURE</h2>
+        </div>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item g-span-6">
+          <img
+            src="images/showroom-front.jpg"
+            data-photo-key="showroom-front"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_1000/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2026/october/bonneville-t40-and-t40-black-1920x1080.jpg"
+            data-fallback-label="TRIUMPH UDAIPUR SHOWROOM"
+            data-fallback-sub="Shobhagpura 100 FT Road"
+            alt="Showroom Exterior"
+            onerror="handleImgError(this)"
+          />
+          <span class="photo-caption">Shobhagpura 100 FT Road, Udaipur 313001</span>
+        </div>
+        <div class="gallery-item g-span-3">
+          <img
+            src="images/dgr-rider.jpg"
+            data-photo-key="dgr-rider"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/style/speed_400_my24_1920x768.jpg"
+            data-fallback-label="DGR UDAIPUR"
+            data-fallback-sub="Classic Motorcycles Unite"
+            alt="DGR Ride"
+            onerror="handleImgError(this)"
+          />
+          <span class="photo-caption">Distinguished Gentleman's Ride</span>
+        </div>
+        <div class="gallery-item g-span-3">
+          <img
+            src="images/tiger-adventure.jpg"
+            data-photo-key="tiger-adventure"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/baja-orange/speed_t4_25_grey-orange-hpr-1920x1080.jpg"
+            data-fallback-label="WEEKEND RIDES"
+            data-fallback-sub="Aravalli Hills"
+            alt="Weekend Ride"
+            onerror="handleImgError(this)"
+          />
+          <span class="photo-caption">Aravalli Weekend Rides</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Hub -->
+    <section class="section" id="action-hub">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-tag">Direct WhatsApp Desk</span>
+          <h2>BOOK OR ENQUIRE NOW</h2>
+        </div>
+      </div>
+
+      <div class="action-hub reveal">
+        <div class="hub-card">
+          <div>
+            <div class="hub-icon">🏍️</div>
+            <h3>BOOK A TEST DRIVE</h3>
+            <p>Experience the Bonneville T40, Thruxton 400, Scrambler 400 XC, or Speed 400 on Udaipur roads. Slots daily 10 AM – 7 PM.</p>
+          </div>
+          <button class="btn btn-white" onclick="openBookingModal('testdrive')">Schedule via WhatsApp →</button>
+        </div>
+
+        <div class="hub-card">
+          <div>
+            <div class="hub-icon">🔧</div>
+            <h3>BOOK A SERVICE</h3>
+            <p>Reserve your hydraulic service bay at our Shobhagpura 100 FT Road workshop for maintenance or checkups.</p>
+          </div>
+          <button class="btn btn-outline" onclick="openBookingModal('service')">Book Service Slot →</button>
+        </div>
+
+        <div class="hub-card">
+          <div>
+            <div class="hub-icon">💬</div>
+            <h3>ENQUIRE NOW</h3>
+            <p>Request Udaipur on-road price, EMI offers, waiting period, or exchange valuation directly on WhatsApp.</p>
+          </div>
+          <button class="btn btn-charcoal" onclick="openBookingModal('enquiry')">Enquire on WhatsApp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <svg style="width:42px; height:auto;" viewBox="0 0 320 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 14 C10 14, 4 24, 11 36 L146 248 C153 259, 167 259, 174 248 L309 36 C316 24, 310 14, 298 14 Z" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
+              <text x="160" y="69" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="4">TRIUMPH</text>
+              <path d="M90 61 Q160 112 246 47" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M62 96 L142 96 L142 208 L120 186 L120 114 L74 114 Z" fill="#FFFFFF"/>
+              <path d="M77 126 L116 112 L116 125 L84 138 Z" fill="#FFFFFF"/>
+              <path d="M258 96 L178 96 L178 208 L200 186 L200 114 L246 114 Z" fill="#FFFFFF"/>
+              <path d="M243 126 L204 112 L204 125 L236 138 Z" fill="#FFFFFF"/>
+            </svg>
+            <h4 style="margin:0;">TRIUMPH UDAIPUR</h4>
+          </div>
+          <p>Authorised Triumph Motorcycles Sales, Service &amp; Genuine Accessories dealership in Udaipur, Rajasthan.</p>
+          <p style="color:#ffffff; margin-top:0.7rem;"><strong>Open Timings:</strong><br/>10:00 AM – 7:00 PM (Monday – Sunday)</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>SHOWROOM LOCATION</h4>
+          <p style="color:#d4d4d8;">
+            Shobhagpura 100 FT Road,<br/>
+            Opp. HP Petrol Pump,<br/>
+            Near Zepto Warehouse,<br/>
+            Udaipur 313001
+          </p>
+          <a href="https://maps.google.com/?q=Shobhagpura+100+FT+Road+Opp+HP+Petrol+Pump+Near+Zepto+Warehouse+Udaipur+313001" target="_blank" rel="noopener" style="color:#ffffff; text-decoration:underline; margin-top:8px;">
+            📍 Open in Google Maps →
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>2026 LINEUP</h4>
+          <ul>
+            <li><a href="#motorcycles">Bonneville T40 &amp; T40 Black</a></li>
+            <li><a href="#motorcycles">Bonneville T4 &amp; Thruxton 400</a></li>
+            <li><a href="#motorcycles">Tracker 400 &amp; Speed 400</a></li>
+            <li><a href="#motorcycles">Scrambler 400 XC &amp; 400 X</a></li>
+            <li><a href="#motorcycles">Speed T4</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>QUICK ACTIONS</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="openBookingModal('testdrive')">Book a Test Drive</a></li>
+            <li><a href="javascript:void(0)" onclick="openBookingModal('service')">Book a Service</a></li>
+            <li><a href="javascript:void(0)" onclick="openBookingModal('enquiry')">Enquire Now</a></li>
+            <li><a href="javascript:void(0)" onclick="replayGate()">Replay Showroom Gate</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Triumph Udaipur • For The Ride. All prices are Ex-Showroom (₹).</span>
+        <span>
+          Shobhagpura 100 FT Road, Udaipur 313001 •
+          <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#71717a; text-decoration:underline;">Dealer Admin</a>
+        </span>
+      </div>
+    </footer>
+
+    <!-- Floating Quick Actions -->
+    <div class="floating-cta">
+      <button class="btn btn-charcoal" onclick="openDirectWhatsApp()">📲 WhatsApp</button>
+      <button class="btn btn-white" onclick="openBookingModal('enquiry')">💬 Enquire Now</button>
+    </div>
+  </div>
+
+  <!-- Bike Detail Modal -->
+  <div class="modal-backdrop" id="bike-detail-modal">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('bike-detail-modal')">✕</button>
+      <div id="bike-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('booking-modal')">✕</button>
+      <div id="booking-modal-header">
+        <span class="section-tag" id="modal-tag">TRIUMPH UDAIPUR</span>
+        <h2 id="modal-title" style="font-size: 2.2rem; line-height: 1;">BOOK A TEST DRIVE</h2>
+        <p id="modal-desc" style="color: var(--muted); font-size: 0.84rem; margin-top: 4px;"></p>
+      </div>
+
+      <form id="booking-form" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="form-type" value="testdrive" />
+        <div class="form-grid">
+          <div class="form-group"><label for="cust-name">Full Name *</label><input type="text" id="cust-name" required placeholder="e.g., Aarav Singhania" /></div>
+          <div class="form-group"><label for="cust-phone">Mobile / WhatsApp *</label><input type="tel" id="cust-phone" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98XXX XXXXX" /></div>
+          <div class="form-group full"><label for="cust-bike">Select Triumph Model *</label><select id="cust-bike" required></select></div>
+          <div class="form-group" id="date-group"><label for="cust-date">Preferred Date *</label><input type="date" id="cust-date" /></div>
+          <div class="form-group" id="slot-group">
+            <label for="cust-slot">Time Slot (10 AM – 7 PM)</label>
+            <select id="cust-slot">
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 02:30 PM</option>
+              <option>02:30 PM – 05:00 PM</option>
+              <option>05:00 PM – 07:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group full" id="service-type-group" style="display:none;">
+            <label for="service-type">Service Requirement</label>
+            <select id="service-type">
+              <option>Periodic Maintenance / General Service</option>
+              <option>First Free Service</option>
+              <option>Express Checkup &amp; Chain / Brake Care</option>
+              <option>Genuine Accessories Fitment</option>
+              <option>Insurance / Warranty Support</option>
+            </select>
+          </div>
+          <div class="form-group full" id="reg-group" style="display:none;"><label for="bike-reg">Registration No. (Optional)</label><input type="text" id="bike-reg" placeholder="e.g., RJ 27 XX 0000" /></div>
+          <div class="form-group full" id="enquiry-topic-group" style="display:none;">
+            <label for="enquiry-topic">Enquiry Topic</label>
+            <select id="enquiry-topic">
+              <option>On-Road Udaipur Price &amp; Booking</option>
+              <option>Finance / Low EMI Plans</option>
+              <option>Old Bike Exchange Offer</option>
+              <option>Waiting Period &amp; Color Availability</option>
+              <option>Service / Spares / DGR Club</option>
+            </select>
+          </div>
+          <div class="form-group full"><label for="cust-notes">Notes</label><textarea id="cust-notes" rows="2" placeholder="Any specific color or question..."></textarea></div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-white" id="submit-btn" style="width: 100%; padding: 0.85rem;">
+              Confirm &amp; Send on WhatsApp →
+            </button>
+          </div>
+        </div>
+      </form>
+      <div id="booking-confirmation" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Dealer Admin Modal (Set Showroom WhatsApp & Custom Photos) -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('admin-modal')">✕</button>
+      <span class="section-tag">Dealer Configuration</span>
+      <h2 style="font-size: 2rem;">SHOWROOM WHATSAPP &amp; PHOTO SETUP</h2>
+      <p style="color: var(--muted); font-size: 0.82rem; margin-top: 4px;">
+        Set the showroom's 10-digit WhatsApp number (with country code <code>91</code>) for live testing or handover. To make it permanent for all visitors, update <code>DEFAULT_WHATSAPP_NUMBER</code> inside <code>index.html</code>.
+      </p>
+
+      <div class="form-grid" style="margin-bottom: 1.4rem;">
+        <div class="form-group full">
+          <label for="admin-wa-input">Showroom WhatsApp Number (e.g. 919829012345)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="tel" id="admin-wa-input" style="flex:1;" placeholder="91XXXXXXXXXX" />
+            <button class="btn btn-white btn-sm" type="button" onclick="saveAdminWhatsApp()">Save Number</button>
+          </div>
+          <small id="admin-wa-status" style="color: var(--silver); font-size: 0.74rem;"></small>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.4rem; margin-bottom: 4px;">CUSTOM PHOTO OVERRIDE</h3>
+      <p style="color: var(--muted); font-size: 0.8rem;">Or place your showroom photos inside an <code>images/</code> folder next to <code>index.html</code>.</p>
+      <div class="photo-map-grid" id="photo-map-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       SHOWROOM CONFIGURATION — HANDOVER SETTING
+       Replace '919829000000' below with Triumph Udaipur's real WhatsApp
+       number (91 + 10 digit mobile, no + or spaces) before final handover!
+       ===================================================================== */
+    const DEFAULT_WHATSAPP_NUMBER = '919829000000';
+
+    function getShowroomWhatsApp() {
+      try {
+        const saved = localStorage.getItem('triumph_udaipur_wa');
+        if (saved && saved.replace(/\D/g, '').length >= 10) return saved.replace(/\D/g, '');
+      } catch (e) {}
+      return DEFAULT_WHATSAPP_NUMBER.replace(/\D/g, '');
+    }
+
+    /* ================= BIKES DATA ================= */
+    const BIKES = [
+      {
+        id: 'bonneville-t40',
+        name: 'Bonneville T40',
+        price: 279999,
+        category: 'bonneville',
+        categoryLabel: 'Modern Classic',
+        photoKey: 'bonneville-t40',
+        image: 'images/bonneville-t40.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1/t40_hero_banner_edited_tjwm46.jpg',
+        colorName: 'Tangerine & Sky',
+        engine: '349 cc TR-Series',
+        power: '29 PS @ 7,000 rpm',
+        highlightSpec: 'Peashooter Exhaust',
+        tagline: 'Iconic 1960s Bonneville silhouette with circular TFT display, cruise control & spoked wheels.',
+        highlights: ['4-inch Circular TFT + Map Navigation', '5 Riding Modes & Cornering ABS', 'Twin Rear Shocks & Spoked Wheels', 'Classic Peashooter Exhaust']
+      },
+      {
+        id: 'bonneville-t40-black',
+        name: 'Bonneville T40 Black',
+        price: 279999,
+        category: 'bonneville',
+        categoryLabel: 'Modern Classic',
+        photoKey: 'bonneville-t40-black',
+        image: 'images/bonneville-t40-black.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1/t40_black_hero_banner_zhptsb.jpg',
+        colorName: 'Stealth Black',
+        engine: '349 cc TR-Series',
+        power: '29 PS @ 7,000 rpm',
+        highlightSpec: 'Blacked-Out Trim',
+        tagline: 'Dark, confident Bonneville attitude featuring blacked-out rims, exhausts, engine covers & modern tech.',
+        highlights: ['Blacked-Out Exhaust & Engine Covers', '5 Riding Modes + Cornering TC', 'Cruise Control & USB-C Charging', 'Timeless British Roadster Stance']
+      },
+      {
+        id: 'bonneville-t4',
+        name: 'Bonneville T4',
+        price: 254999,
+        category: 'bonneville',
+        categoryLabel: 'Modern Classic',
+        photoKey: 'bonneville-t4',
+        image: 'images/bonneville-t4.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1/Bonneville%20T4_BAL_MY27_Competition%20Green_RHS_oyum0v.jpg',
+        colorName: 'Heritage Trim',
+        engine: '349 cc Liquid-Cooled',
+        power: '29 PS Torquey Tune',
+        highlightSpec: 'Twin Rear Shocks',
+        tagline: 'The purest, most accessible gateway into the Bonneville lineage with brushed steel details.',
+        highlights: ['3 Riding Modes (Road, Rain, Eco)', 'Dual-Channel ABS & Assist Clutch', 'Colour LCD with Turn-by-Turn Navigation', 'Teardrop Tank & Bench Seat']
+      },
+      {
+        id: 'thruxton-400',
+        name: 'Thruxton 400',
+        price: 276522,
+        category: 'roadster',
+        categoryLabel: 'Café Racer',
+        photoKey: 'thruxton-400',
+        image: 'images/thruxton-400.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1765180000/Thruxton_400_OE_MY26_05062_JP_enf3zi.jpg',
+        colorName: 'Red & Silver',
+        engine: '349–398 cc DOHC',
+        power: '40 PS High-Rev',
+        highlightSpec: 'Clip-On Café Bars',
+        tagline: 'Authentic café racer with sculpted nose fairing, clip-on handlebars, bar-end mirrors & rear seat cowl.',
+        highlights: ['Sculpted Half-Fairing & Bubble Screen', 'Rear-Set Footpegs & Clip-On Bars', 'Color-Matched Rear Seat Cowl', '43mm USD Forks & Radial Brakes']
+      },
+      {
+        id: 'tracker-400',
+        name: 'Tracker 400',
+        price: 243069,
+        category: 'roadster',
+        categoryLabel: 'Flat Tracker',
+        photoKey: 'tracker-400',
+        image: 'images/tracker-400.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1765179778/Tracker_400_OE_MY26_06910_JP_amnzgh.jpg',
+        colorName: 'Tracker Trim',
+        engine: '349 cc DOHC 4-Valve',
+        power: '40 PS @ 8,750 rpm',
+        highlightSpec: '183 kg Agile',
+        tagline: 'Born in the dirt, built for the street. Stripped-back flat track attitude & wide tracker bars.',
+        highlights: ['Flat-Track Side Number Panels', 'Wide Tracker Handlebars', 'Switchable Traction Control', 'Slip & Assist Wet Clutch']
+      },
+      {
+        id: 'scrambler-400-xc',
+        name: 'Scrambler 400 XC',
+        price: 300667,
+        category: 'scrambler',
+        categoryLabel: 'Cross-Country',
+        photoKey: 'scrambler-400-xc',
+        image: 'images/scrambler-400-xc.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1746705212/Scrambler400XC_MY26_4920_GE_mejf7m.jpg',
+        colorName: 'Racing Yellow',
+        engine: '349–398 cc TR-Series',
+        power: '40 PS Peak Output',
+        highlightSpec: 'Cross-Spoked Wheels',
+        tagline: 'Adventure-ready Scrambler with cross-spoked tubeless wheels, high beak fender & aluminium sump guard.',
+        highlights: ['Cross-Spoked Tubeless Wheels (19"/17")', 'High-Level Front Beak & Flyscreen', 'Off-Road Switchable ABS Mode', 'Lower Engine Bars & Sump Guard']
+      },
+      {
+        id: 'scrambler-400-x',
+        name: 'Scrambler 400 X',
+        price: 266166,
+        category: 'scrambler',
+        categoryLabel: 'All-Road Scrambler',
+        photoKey: 'scrambler-400-x',
+        image: 'images/scrambler-400-x.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/in-scrambler%20400%20my24%20colour%20update/scrambler-400-x_my24_rhs_red_955.jpg',
+        colorName: 'Khaki / Red / Black',
+        engine: '349 cc Liquid-Cooled',
+        power: '37 PS @ 8,500 rpm',
+        highlightSpec: '150mm Travel',
+        tagline: 'Commanding upright posture with 150mm long-travel USD suspension, headlight grille & handguards.',
+        highlights: ['150mm Long-Travel Suspension', 'Standard Headlight Grille & Handguards', 'Switchable Off-Road ABS & TC', '835mm Commanding Seat Height']
+      },
+      {
+        id: 'speed-400',
+        name: 'Speed 400',
+        price: 235327,
+        category: 'roadster',
+        categoryLabel: 'Modern Roadster',
+        photoKey: 'speed-400',
+        image: 'images/speed-400.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg',
+        colorName: 'Carnival Red / Black',
+        engine: 'TR-Series Liquid-Cooled',
+        power: '40 PS Performance',
+        highlightSpec: '176 kg Agile',
+        tagline: 'Benchmark agile roadster blending 43mm gold USD forks, bar-end mirrors & stripped-back Triumph style.',
+        highlights: ['43mm Gold Anodised USD Forks', '300mm Front Disc with Radial Caliper', 'Torque-Assist Clutch & Ride-by-Wire', 'Signature Triumph Tank Badging']
+      },
+      {
+        id: 'speed-t4',
+        name: 'Speed T4',
+        price: 210158,
+        category: 'roadster',
+        categoryLabel: 'Urban Roadster',
+        photoKey: 'speed-t4',
+        image: 'images/speed-t4.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/my25-speed-t4-r2r-hero-1920x1080.jpg',
+        colorName: 'White / Black / Red',
+        engine: '398 cc High-Torque',
+        power: '31 PS @ 7,000 rpm',
+        highlightSpec: '85% Low-End Pull',
+        tagline: 'Engineered for effortless low-rpm city tractability in Udaipur traffic with unbeatable value.',
+        highlights: ['85% Peak Torque from 2,500 rpm', '43mm Telescopic Forks & Monoshock', 'Dual-Channel ABS & Slipper Clutch', 'Most Accessible Triumph Roadster']
+      }
+    ];
+
+    const PHOTO_SLOTS = [
+      { key: 'showroom-front', label: 'Showroom Front (images/showroom-front.jpg)' },
+      { key: 'service-bays', label: 'Service Bays (images/service-bays.jpg)' },
+      { key: 'showroom-lounge', label: 'Lounge (images/showroom-lounge.jpg)' },
+      { key: 'showroom-posters', label: 'Showroom Wall (images/showroom-posters.jpg)' },
+      { key: 'dgr-rider', label: 'DGR Rider (images/dgr-rider.jpg)' },
+      { key: 'tiger-adventure', label: 'Weekend Ride (images/tiger-adventure.jpg)' },
+      ...BIKES.map(b => ({ key: b.photoKey, label: `${b.name} (images/${b.photoKey}.jpg)` }))
+    ];
+
+    let activeCategory = 'all';
+    let customPhotoMap = {};
+    try {
+      customPhotoMap = JSON.parse(localStorage.getItem('triumph_udaipur_photos') || '{}');
+    } catch (e) { customPhotoMap = {}; }
+
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function applySavedPhotosToDom() {
+      Object.keys(customPhotoMap).forEach(key => {
+        document.querySelectorAll(`img[data-photo-key="${key}"]`).forEach(img => {
+          delete img.dataset.fallbackApplied;
+          img.src = customPhotoMap[key];
+        });
+      });
+    }
+
+    function handleImgError(imgEl) {
+      if (!imgEl.dataset.triedPrimaryFallback && imgEl.dataset.fallbackSrc) {
+        imgEl.dataset.triedPrimaryFallback = '1';
+        imgEl.src = imgEl.dataset.fallbackSrc;
+        return;
+      }
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+
+      const title = (imgEl.dataset.fallbackLabel || 'TRIUMPH UDAIPUR').replace(/&/g, '&amp;');
+      const sub = (imgEl.dataset.fallbackSub || 'For The Ride').replace(/&/g, '&amp;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#09090b"/>
+          <g transform="translate(225, 165)" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+            <circle cx="70" cy="175" r="52"/>
+            <circle cx="285" cy="175" r="52"/>
+            <path d="M70 175 L155 170 L215 100 L125 96 Z"/>
+            <path d="M125 96 C155 68, 205 68, 232 95 L285 175"/>
+            <path d="M232 95 L252 58 L280 54"/>
+          </g>
+          <text x="400" y="75" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="34" letter-spacing="3">${title}</text>
+          <text x="400" y="108" text-anchor="middle" fill="#a1a1aa" font-family="Arial, sans-serif" font-weight="bold" font-size="16" letter-spacing="2">${sub}</text>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function renderBikes() {
+      const grid = document.getElementById('bikes-grid');
+      const sortVal = document.getElementById('sort-bikes').value;
+      let filtered = BIKES.filter(b => activeCategory === 'all' || b.category === activeCategory);
+
+      if (sortVal === 'low-high') filtered = [...filtered].sort((a, b) => a.price - b.price);
+      else if (sortVal === 'high-low') filtered = [...filtered].sort((a, b) => b.price - a.price);
+
+      grid.innerHTML = filtered.map((bike, idx) => {
+        const imgSrc = customPhotoMap[bike.photoKey] || bike.image;
+        return `
+          <article class="bike-card reveal in-view" style="transition-delay: ${idx * 40}ms;">
+            <div class="bike-media" onclick="openBikeDetail('${bike.id}')" style="cursor:pointer;">
+              <img
+                src="${imgSrc}"
+                data-photo-key="${bike.photoKey}"
+                data-fallback-src="${bike.fallbackSrc}"
+                data-fallback-label="${bike.name.toUpperCase()}"
+                data-fallback-sub="Ex-Showroom Udaipur: ${formatINR(bike.price)}"
+                alt="${bike.name}"
+                onerror="handleImgError(this)"
+              />
+              <span class="bike-category-badge">${bike.categoryLabel}</span>
+              <span class="bike-color-dot">${bike.colorName}</span>
+            </div>
+
+            <div class="bike-body">
+              <div class="bike-title-row">
+                <h3>${bike.name}</h3>
+                <div class="price-box">
+                  <span class="price-label">Ex-Showroom</span>
+                  <span class="price-value">${formatINR(bike.price)}</span>
+                </div>
+              </div>
+
+              <p class="bike-tagline">${bike.tagline}</p>
+
+              <div class="bike-specs-mini">
+                <div class="spec-pill"><small>Engine</small><strong>${bike.engine.split(' ')[0]} cc</strong></div>
+                <div class="spec-pill"><small>Output</small><strong>${bike.power.split('@')[0].trim()}</strong></div>
+                <div class="spec-pill"><small>Highlight</small><strong>${bike.highlightSpec}</strong></div>
+              </div>
+
+              <div class="bike-actions">
+                <button class="btn btn-white btn-sm" onclick="openBookingModal('testdrive', '${bike.name}')">Book Test Drive</button>
+                <button class="btn btn-outline btn-sm" onclick="openBookingModal('enquiry', '${bike.name}')">Enquire Now</button>
+                <button class="btn btn-charcoal btn-sm btn-full" onclick="openBikeDetail('${bike.id}')">Specs &amp; EMI Calculator →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterBikes(category, btnEl) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderBikes();
+    }
+
+    function openBikeDetail(bikeId) {
+      const bike = BIKES.find(b => b.id === bikeId);
+      if (!bike) return;
+
+      const imgSrc = customPhotoMap[bike.photoKey] || bike.image;
+      const defaultLoan = Math.round(bike.price * 0.8);
+      const emi = calcEmiValue(defaultLoan, 9.5, 36);
+
+      document.getElementById('bike-detail-content').innerHTML = `
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; align-items:center;">
+          <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.14); background:#070709;">
+            <img
+              src="${imgSrc}"
+              data-photo-key="${bike.photoKey}"
+              data-fallback-src="${bike.fallbackSrc}"
+              data-fallback-label="${bike.name.toUpperCase()}"
+              data-fallback-sub="${formatINR(bike.price)} Ex-Showroom"
+              style="width:100%; height:220px; object-fit:cover; display:block;"
+              onerror="handleImgError(this)"
+            />
+          </div>
+          <div>
+            <span class="section-tag">${bike.categoryLabel} • ${bike.colorName}</span>
+            <h2 style="font-size: 2.4rem; line-height:0.95;">${bike.name}</h2>
+            <div style="margin: 0.5rem 0 0.8rem; font-size: 1.4rem; font-weight:800;">
+              ${formatINR(bike.price)} <span style="font-size:0.76rem; color: var(--muted); font-weight:600;">Ex-Showroom Udaipur</span>
+            </div>
+            <p style="font-size:0.84rem; color: var(--silver); margin-bottom:0.8rem;">${bike.tagline}</p>
+            <ul style="list-style:none; display:grid; gap:5px; font-size:0.82rem; color:#e4e4e7;">
+              ${bike.highlights.map(h => `<li>— ${h}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:1.2rem; padding:1rem; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:0.75rem;">
+            <strong style="font-size:0.85rem;">Indicative EMI Estimator (9.5% p.a.)</strong>
+            <span id="emi-output" style="font-size:1.1rem; font-weight:800;">${formatINR(emi)} / month</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Down Payment: <span id="dp-val">${formatINR(bike.price - defaultLoan)}</span></label>
+              <input type="range" min="25000" max="${Math.round(bike.price * 0.7)}" step="5000" value="${bike.price - defaultLoan}"
+                oninput="updateEmi(${bike.price}, this.value, document.getElementById('emi-months').value)" />
+            </div>
+            <div class="form-group">
+              <label>Tenure</label>
+              <select id="emi-months" onchange="updateEmi(${bike.price}, this.parentElement.previousElementSibling.querySelector('input').value, this.value)">
+                <option value="24">24 Months</option>
+                <option value="36" selected>36 Months</option>
+                <option value="48">48 Months</option>
+                <option value="60">60 Months</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
+          <button class="btn btn-white" onclick="closeModal('bike-detail-modal'); openBookingModal('testdrive', '${bike.name}')">Book Test Drive</button>
+          <button class="btn btn-outline" onclick="closeModal('bike-detail-modal'); openBookingModal('enquiry', '${bike.name}')">Enquire Now</button>
+          <button class="btn btn-charcoal" onclick="closeModal('bike-detail-modal'); openBookingModal('service', '${bike.name}')">Book Service</button>
+        </div>
+      `;
+      document.getElementById('bike-detail-modal').classList.add('active');
+    }
+
+    function calcEmiValue(principal, annualRate, months) {
+      const r = annualRate / 12 / 100;
+      const n = Number(months);
+      return Math.round((principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+    }
+
+    function updateEmi(price, downPayment, months) {
+      document.getElementById('dp-val').textContent = formatINR(downPayment);
+      const loan = Math.max(10000, price - Number(downPayment));
+      document.getElementById('emi-output').textContent = `${formatINR(calcEmiValue(loan, 9.5, months))} / month`;
+    }
+
+    function populateBikeDropdown(preselect) {
+      const select = document.getElementById('cust-bike');
+      select.innerHTML = BIKES.map(b =>
+        `<option value="${b.name}" ${preselect === b.name ? 'selected' : ''}>${b.name} (${formatINR(b.price)} Ex-Showroom)</option>`
+      ).join('') + `<option value="Other Triumph Model">Other Triumph Model</option>`;
+    }
+
+    function openBookingModal(type, preselectBike = '', preselectTopic = '') {
+      const form = document.getElementById('booking-form');
+      const conf = document.getElementById('booking-confirmation');
+      form.style.display = 'block';
+      conf.style.display = 'none';
+      form.reset();
+
+      document.getElementById('form-type').value = type;
+      populateBikeDropdown(preselectBike);
+
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('cust-date');
+      dateInput.min = today;
+      dateInput.value = today;
+
+      const dateGroup = document.getElementById('date-group');
+      const slotGroup = document.getElementById('slot-group');
+      const serviceGroup = document.getElementById('service-type-group');
+      const regGroup = document.getElementById('reg-group');
+      const topicGroup = document.getElementById('enquiry-topic-group');
+      const submitBtn = document.getElementById('submit-btn');
+
+      serviceGroup.style.display = 'none';
+      regGroup.style.display = 'none';
+      topicGroup.style.display = 'none';
+      dateGroup.style.display = 'flex';
+      slotGroup.style.display = 'flex';
+
+      if (type === 'testdrive') {
+        document.getElementById('modal-tag').textContent = 'TRIUMPH UDAIPUR TEST RIDE';
+        document.getElementById('modal-title').textContent = 'BOOK A TEST DRIVE';
+        document.getElementById('modal-desc').textContent = 'Shobhagpura 100 FT Road, Opp. HP Petrol Pump, Near Zepto Warehouse, Udaipur 313001 (10:00 AM – 7:00 PM).';
+        submitBtn.textContent = 'Confirm & Send on WhatsApp →';
+      } else if (type === 'service') {
+        document.getElementById('modal-tag').textContent = 'AUTHORISED SERVICE CENTRE';
+        document.getElementById('modal-title').textContent = 'BOOK A SERVICE';
+        document.getElementById('modal-desc').textContent = 'Reserve your hydraulic service bay at Triumph Udaipur (Mon – Sun, 10:00 AM – 7:00 PM).';
+        serviceGroup.style.display = 'flex';
+        regGroup.style.display = 'flex';
+        submitBtn.textContent = 'Confirm Service on WhatsApp →';
+      } else {
+        document.getElementById('modal-tag').textContent = 'INSTANT ENQUIRY DESK';
+        document.getElementById('modal-title').textContent = 'ENQUIRE NOW';
+        document.getElementById('modal-desc').textContent = 'Get Udaipur on-road price, finance EMI options, or exchange valuation on WhatsApp.';
+        dateGroup.style.display = 'none';
+        slotGroup.style.display = 'none';
+        topicGroup.style.display = 'flex';
+        if (preselectTopic) document.getElementById('enquiry-topic').value = preselectTopic;
+        submitBtn.textContent = 'Send Enquiry on WhatsApp →';
+      }
+
+      document.getElementById('booking-modal').classList.add('active');
+    }
+
+    function openDirectWhatsApp() {
+      const waNum = getShowroomWhatsApp();
+      const msg = `Hello Triumph Udaipur! I would like to know more about your motorcycles / service at Shobhagpura 100 FT Road.`;
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('form-type').value;
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const bike = document.getElementById('cust-bike').value;
+      const date = document.getElementById('cust-date').value;
+      const slot = document.getElementById('cust-slot').value;
+      const serviceType = document.getElementById('service-type').value;
+      const bikeReg = document.getElementById('bike-reg').value.trim();
+      const topic = document.getElementById('enquiry-topic').value;
+      const notes = document.getElementById('cust-notes').value.trim();
+
+      const refId = 'TR-UDR-' + Math.floor(1000 + Math.random() * 9000);
+      const headerLabel = type === 'testdrive'
+        ? '🏍️ *NEW TEST DRIVE BOOKING — TRIUMPH UDAIPUR*'
+        : type === 'service'
+          ? '🔧 *NEW SERVICE BAY BOOKING — TRIUMPH UDAIPUR*'
+          : '💬 *NEW WEBSITE ENQUIRY — TRIUMPH UDAIPUR*';
+
+      let waLines = [
+        headerLabel,
+        `Ref ID: *${refId}*`,
+        `Name: *${name}*`,
+        `Mobile: *${phone}*`,
+        `Motorcycle: *${bike}*`
+      ];
+
+      if (type === 'enquiry') {
+        waLines.push(`Topic: *${topic}*`);
+      } else {
+        waLines.push(`Preferred Date: *${date}*`);
+        waLines.push(`Time Slot: *${slot}*`);
+        if (type === 'service') {
+          waLines.push(`Service Type: *${serviceType}*`);
+          if (bikeReg) waLines.push(`Reg No: *${bikeReg}*`);
+        }
+      }
+
+      if (notes) waLines.push(`Notes: ${notes}`);
+      waLines.push(`Location: Shobhagpura 100 FT Road, Udaipur 313001`);
+
+      const waNum = getShowroomWhatsApp();
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+      // Open WhatsApp synchronously on user submit so mobile & desktop allow it
+      window.open(waUrl, '_blank', 'noopener');
+
+      const label = type === 'testdrive' ? 'Test Drive Request Ready' : type === 'service' ? 'Service Slot Request Ready' : 'Enquiry Ready';
+      const detailLine = type === 'enquiry'
+        ? `Topic: <strong>${topic}</strong>`
+        : `Schedule: <strong>${date}</strong> (${slot})${type === 'service' ? `<br/>Service: <strong>${serviceType}</strong>` : ''}`;
+
+      document.getElementById('booking-form').style.display = 'none';
+      const conf = document.getElementById('booking-confirmation');
+      conf.style.display = 'block';
+      conf.innerHTML = `
+        <div class="ticket-box">
+          <div style="font-size:2rem;">✓</div>
+          <h3 style="font-size:1.85rem; margin-top:4px;">${label}</h3>
+          <div class="ticket-id">${refId}</div>
+          <p style="font-size:0.86rem; color:#e4e4e7; margin:0.5rem 0;">
+            Thank you, <strong>${name}</strong>. Please tap below if WhatsApp didn't open automatically:
+          </p>
+          <p style="font-size:0.8rem; color:#a1a1aa; margin-bottom: 1rem;">
+            Motorcycle: <strong>${bike}</strong><br/>
+            ${detailLine}
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-white btn-sm">📲 Send Details on WhatsApp</a>
+            <button class="btn btn-outline btn-sm" onclick="closeModal('booking-modal')">Done</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    /* ================= DEALER ADMIN MODAL ================= */
+    function openAdminModal() {
+      document.getElementById('admin-wa-input').value = getShowroomWhatsApp();
+      document.getElementById('admin-wa-status').textContent = `Current active WhatsApp: +${getShowroomWhatsApp()}`;
+      const container = document.getElementById('photo-map-grid');
+      container.innerHTML = PHOTO_SLOTS.map(slot => `
+        <div class="photo-slot">
+          <label>${slot.label}</label>
+          <input type="file" accept="image/*" onchange="handleLocalPhotoUpload('${slot.key}', this)" />
+        </div>
+      `).join('');
+      document.getElementById('admin-modal').classList.add('active');
+    }
+
+    function saveAdminWhatsApp() {
+      const raw = document.getElementById('admin-wa-input').value.replace(/\D/g, '');
+      if (raw.length < 10) {
+        document.getElementById('admin-wa-status').textContent = 'Please enter at least 10 digits (with 91 country code, e.g. 919829012345).';
+        return;
+      }
+      const normalized = raw.length === 10 ? '91' + raw : raw;
+      try { localStorage.setItem('triumph_udaipur_wa', normalized); } catch (e) {}
+      document.getElementById('admin-wa-input').value = normalized;
+      document.getElementById('admin-wa-status').textContent = `✓ Saved! All bookings will now open WhatsApp +${normalized}`;
+    }
+
+    function handleLocalPhotoUpload(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        customPhotoMap[key] = ev.target.result;
+        try { localStorage.setItem('triumph_udaipur_photos', JSON.stringify(customPhotoMap)); } catch (e) {}
+        document.querySelectorAll(`img[data-photo-key="${key}"]`).forEach(img => {
+          delete img.dataset.fallbackApplied;
+          img.src = ev.target.result;
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ================= ENTRY GATE & REV ================= */
+    function playExhaustRev() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(52, now);
+        osc1.frequency.exponentialRampToValueAtTime(150, now + 0.36);
+        osc1.frequency.exponentialRampToValueAtTime(76, now + 1.0);
+        osc2.frequency.setValueAtTime(26, now);
+        osc2.frequency.exponentialRampToValueAtTime(75, now + 0.36);
+        osc2.frequency.exponentialRampToValueAtTime(38, now + 1.0);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(360, now);
+        filter.frequency.exponentialRampToValueAtTime(1200, now + 0.36);
+        filter.frequency.exponentialRampToValueAtTime(320, now + 1.0);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.24, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+        osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc1.start(now); osc2.start(now); osc1.stop(now + 1.15); osc2.stop(now + 1.15);
+      } catch (err) {}
+    }
+
+    function openShowroomGates(withSound = true) {
+      const gate = document.getElementById('entry-gate');
+      const ring = document.getElementById('ignition-ring');
+      const mainSite = document.getElementById('main-site');
+
+      ring.classList.add('revving');
+      if (withSound) {
+        playExhaustRev();
+        gate.classList.add('flash-active');
+        setTimeout(() => gate.classList.remove('flash-active'), 320);
+      }
+
+      setTimeout(() => {
+        gate.classList.add('gate-open');
+        document.documentElement.classList.remove('gate-locked');
+        document.body.classList.remove('gate-locked');
+        window.scrollTo(0, 0);
+        mainSite.classList.add('site-revealed');
+      }, withSound ? 380 : 60);
+
+      setTimeout(() => {
+        gate.classList.add('gate-hidden');
+        ring.classList.remove('revving');
+      }, 1600);
+    }
+
+    function replayGate() {
+      const gate = document.getElementById('entry-gate');
+      const mainSite = document.getElementById('main-site');
+      window.scrollTo(0, 0);
+      mainSite.classList.remove('site-revealed');
+      document.documentElement.classList.add('gate-locked');
+      document.body.classList.add('gate-locked');
+      gate.classList.remove('gate-hidden', 'gate-open');
+    }
+
+    document.getElementById('enter-showroom-btn').addEventListener('click', () => openShowroomGates(true));
+    document.getElementById('skip-gate-btn').addEventListener('click', () => openShowroomGates(false));
+
+    function updateLiveShowroomStatus() {
+      const now = new Date();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      const pill = document.getElementById('live-status-pill');
+      if (hour >= 10 && hour < 19) {
+        pill.innerHTML = '<span class="dot-pulse"></span> OPEN NOW • CLOSES 7:00 PM';
+      } else {
+        pill.innerHTML = '<span class="dot-pulse"></span> OPENS DAILY 10:00 AM';
+      }
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function initAnimatedBackground() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, offset = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const embers = Array.from({ length: 40 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.5 + 0.5,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.5 + 0.15
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const horizonY = h * 0.52;
+        const glow = ctx.createRadialGradient(w * 0.5, horizonY, 20, w * 0.5, horizonY, w * 0.55);
+        glow.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+        glow.addColorStop(1, 'rgba(5, 5, 6, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
+        ctx.lineWidth = 1;
+        for (let i = -14; i <= 14; i++) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + i * 18, horizonY);
+          ctx.lineTo(w * 0.5 + i * 150, h);
+          ctx.stroke();
+        }
+
+        offset = (offset + 0.65) % 40;
+        for (let y = 0; y < h - horizonY; y += 36) {
+          const progress = (y + offset) / (h - horizonY);
+          const lineY = horizonY + Math.pow(progress, 1.8) * (h - horizonY);
+          ctx.globalAlpha = progress * 0.6;
+          ctx.beginPath();
+          ctx.moveTo(0, lineY);
+          ctx.lineTo(w, lineY);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        embers.forEach(s => {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+          if (s.x < 0) s.x = w;
+          if (s.x > w) s.x = 0;
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    renderBikes();
+    applySavedPhotosToDom();
+    updateLiveShowroomStatus();
+    initScrollReveal();
+    initAnimatedBackground();
+    setInterval(updateLiveShowroomStatus, 60000);
+  </script>
+</body>
+</html>
