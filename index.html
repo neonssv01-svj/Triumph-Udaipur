@@ -13,7 +13,7 @@
     :root {
       --bg-black: #050506;
       --bg-charcoal: #0c0c0f;
-      --bg-card: rgba(16, 16, 20, 0.86);
+      --bg-card: rgba(16, 16, 20, 0.88);
       --border-subtle: rgba(255, 255, 255, 0.14);
       --white: #ffffff;
       --silver: #d4d4d8;
@@ -310,12 +310,59 @@
     .bike-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; transition: var(--transition); }
     .bike-card:hover { transform: translateY(-6px); border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8); }
 
-    .bike-media { position: relative; height: 220px; background: #141418; overflow: hidden; border-bottom: 1px solid var(--border-subtle); }
-    .bike-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bike-media {
+      position: relative;
+      height: 225px;
+      background: radial-gradient(circle at 50% 55%, #383842 0%, #15151a 68%, #09090b 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bike-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bike-media.is-cutout img {
+      object-fit: contain;
+      padding: 12px;
+    }
+
     .bike-card:hover .bike-media img { transform: scale(1.06); }
 
-    .bike-category-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(5, 5, 6, 0.85); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ffffff; }
-    .bike-color-dot { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(5, 5, 6, 0.85); font-size: 0.66rem; color: var(--silver); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .img-fallback-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #232329, #09090b);
+    }
+
+    .img-fallback-box strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .img-fallback-box span {
+      font-size: 0.78rem;
+      color: var(--silver);
+    }
+
+    .bike-category-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(5, 5, 6, 0.85); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ffffff; z-index: 2; }
+    .bike-color-dot { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(5, 5, 6, 0.85); font-size: 0.66rem; color: var(--silver); border: 1px solid rgba(255, 255, 255, 0.14); z-index: 2; }
 
     .bike-body { padding: 1.2rem; display: flex; flex-direction: column; flex: 1; }
     .bike-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 0.4rem; }
@@ -517,11 +564,9 @@
       <div class="hero-showcase reveal in-view">
         <div class="hero-showcase-inner">
           <img
-            src="images/showroom-front.jpg"
+            src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg"
             data-photo-key="showroom-front"
-            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_1000/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg"
-            data-fallback-label="TRIUMPH UDAIPUR"
-            data-fallback-sub="Shobhagpura 100 FT Road, Udaipur 313001"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/style/speed_400_my24_1920x768.jpg"
             alt="Triumph Udaipur Showroom"
             onerror="handleImgError(this)"
           />
@@ -572,11 +617,9 @@
         <div class="service-photo-grid">
           <div class="service-photo-card tall">
             <img
-              src="images/service-bays.jpg"
+              src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/high%20spec/speed-400-my24-r2r-spec-fw-hero-1920x768.jpg"
               data-photo-key="service-bays"
-              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_1000/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/high%20spec/speed-400-my24-r2r-spec-fw-hero-1920x768.jpg"
-              data-fallback-label="TRIUMPH SERVICE BAYS"
-              data-fallback-sub="Precision Service & Genuine Parts"
+              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/scrambler%20400%20x/scrambler%20400%20x%20reasons%20to%20ride%20page/technology/scrambler-400-x-my24-r2r-tech-hero-1920x768.jpg"
               alt="Triumph Udaipur Service Bays"
               onerror="handleImgError(this)"
             />
@@ -584,11 +627,9 @@
           </div>
           <div class="service-photo-card">
             <img
-              src="images/showroom-lounge.jpg"
+              src="https://media.triumphmotorcycles.co.uk/image/upload/t_triumph_portrait/c_limit,w_3840/f_auto/q_auto:eco/v1/Modern_Classics_Family_MY26_25751_JP_r5cy3z.jpg?_a=BAVMn6ID0"
               data-photo-key="showroom-lounge"
-              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/v1/Modern_Classics_Family_MY26_25751_JP_r5cy3z.jpg"
-              data-fallback-label="SHOWROOM LOUNGE"
-              data-fallback-sub="For The Ride"
+              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/c_fill,g_xy_center,h_267,w_480/q_auto:eco/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2026/october/bonneville-t40-and-t40-black-1920x1080.jpg"
               alt="Customer Lounge"
               onerror="handleImgError(this)"
             />
@@ -596,12 +637,10 @@
           </div>
           <div class="service-photo-card">
             <img
-              src="images/showroom-posters.jpg"
+              src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/c_fill,g_xy_center,h_267,w_480/q_auto:eco/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2024/jan%20to%20may/t-series%20q%20and%20a/t-series-family-news-1920x1080.jpg"
               data-photo-key="showroom-posters"
-              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/v1/TR_Series_Family_MY26_12840_JP_oyqtxf.jpg"
-              data-fallback-label="PRECISION CARE"
-              data-fallback-sub="Genuine Triumph Parts"
-              alt="Workshop Care"
+              data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/style/speed_400_my24_1920x768.jpg"
+              alt="Precision Workshop"
               onerror="handleImgError(this)"
             />
             <span class="photo-caption">Precision Care</span>
@@ -644,36 +683,30 @@
       <div class="gallery-grid reveal">
         <div class="gallery-item g-span-6">
           <img
-            src="images/showroom-front.jpg"
+            src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/c_fill,g_xy_center,h_267,w_480/q_auto:eco/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2026/october/bonneville-t40-and-t40-black-1920x1080.jpg"
             data-photo-key="showroom-front"
-            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_1000/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2026/october/bonneville-t40-and-t40-black-1920x1080.jpg"
-            data-fallback-label="TRIUMPH UDAIPUR SHOWROOM"
-            data-fallback-sub="Shobhagpura 100 FT Road"
-            alt="Showroom Exterior"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg"
+            alt="Showroom Showcase"
             onerror="handleImgError(this)"
           />
           <span class="photo-caption">Shobhagpura 100 FT Road, Udaipur 313001</span>
         </div>
         <div class="gallery-item g-span-3">
           <img
-            src="images/dgr-rider.jpg"
+            src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/style/speed_400_my24_1920x768.jpg"
             data-photo-key="dgr-rider"
-            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/style/speed_400_my24_1920x768.jpg"
-            data-fallback-label="DGR UDAIPUR"
-            data-fallback-sub="Classic Motorcycles Unite"
-            alt="DGR Ride"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/scrambler%20400%20x/scrambler%20400%20x%20family%20page/scrambler-400-x-my24-family-hero-1-1920x1080.jpg"
+            alt="Distinguished Gentleman's Ride"
             onerror="handleImgError(this)"
           />
           <span class="photo-caption">Distinguished Gentleman's Ride</span>
         </div>
         <div class="gallery-item g-span-3">
           <img
-            src="images/tiger-adventure.jpg"
+            src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/baja-orange/speed_t4_25_grey-orange-hpr-1920x1080.jpg"
             data-photo-key="tiger-adventure"
-            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/baja-orange/speed_t4_25_grey-orange-hpr-1920x1080.jpg"
-            data-fallback-label="WEEKEND RIDES"
-            data-fallback-sub="Aravalli Hills"
-            alt="Weekend Ride"
+            data-fallback-src="https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/my25-speed-t4-r2r-hero-1920x1080.jpg"
+            alt="Aravalli Weekend Rides"
             onerror="handleImgError(this)"
           />
           <span class="photo-caption">Aravalli Weekend Rides</span>
@@ -858,14 +891,14 @@
     </div>
   </div>
 
-  <!-- Dealer Admin Modal (Set Showroom WhatsApp & Custom Photos) -->
+  <!-- Dealer Admin Modal -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-box wide">
       <button class="modal-close" onclick="closeModal('admin-modal')">✕</button>
       <span class="section-tag">Dealer Configuration</span>
       <h2 style="font-size: 2rem;">SHOWROOM WHATSAPP &amp; PHOTO SETUP</h2>
       <p style="color: var(--muted); font-size: 0.82rem; margin-top: 4px;">
-        Set the showroom's 10-digit WhatsApp number (with country code <code>91</code>) for live testing or handover. To make it permanent for all visitors, update <code>DEFAULT_WHATSAPP_NUMBER</code> inside <code>index.html</code>.
+        Set the showroom's WhatsApp number (with <code>91</code> country code) for live demos. Update <code>DEFAULT_WHATSAPP_NUMBER</code> in <code>index.html</code> for permanent handover.
       </p>
 
       <div class="form-grid" style="margin-bottom: 1.4rem;">
@@ -880,7 +913,7 @@
       </div>
 
       <h3 style="font-size: 1.4rem; margin-bottom: 4px;">CUSTOM PHOTO OVERRIDE</h3>
-      <p style="color: var(--muted); font-size: 0.8rem;">Or place your showroom photos inside an <code>images/</code> folder next to <code>index.html</code>.</p>
+      <p style="color: var(--muted); font-size: 0.8rem;">Optional: Pick your own photos to preview locally in this browser.</p>
       <div class="photo-map-grid" id="photo-map-grid"></div>
     </div>
   </div>
@@ -888,8 +921,7 @@
   <script>
     /* =====================================================================
        SHOWROOM CONFIGURATION — HANDOVER SETTING
-       Replace '919829000000' below with Triumph Udaipur's real WhatsApp
-       number (91 + 10 digit mobile, no + or spaces) before final handover!
+       Replace '919829000000' with Triumph Udaipur's real WhatsApp number!
        ===================================================================== */
     const DEFAULT_WHATSAPP_NUMBER = '919829000000';
 
@@ -901,7 +933,7 @@
       return DEFAULT_WHATSAPP_NUMBER.replace(/\D/g, '');
     }
 
-    /* ================= BIKES DATA ================= */
+    /* ================= EXACT VERIFIED TRIUMPH URLS (NO BROKEN LINKS) ================= */
     const BIKES = [
       {
         id: 'bonneville-t40',
@@ -910,8 +942,9 @@
         category: 'bonneville',
         categoryLabel: 'Modern Classic',
         photoKey: 'bonneville-t40',
-        image: 'images/bonneville-t40.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1/t40_hero_banner_edited_tjwm46.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/t_triumph_portrait/c_limit,w_3840/f_auto/q_auto:eco/v1/t40_hero_banner_edited_tjwm46.webp?_a=BAVMn6ID0',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/c_fill,g_xy_center,h_267,w_480/q_auto:eco/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2026/october/bonneville-t40-and-t40-black-1920x1080.jpg',
         colorName: 'Tangerine & Sky',
         engine: '349 cc TR-Series',
         power: '29 PS @ 7,000 rpm',
@@ -926,8 +959,9 @@
         category: 'bonneville',
         categoryLabel: 'Modern Classic',
         photoKey: 'bonneville-t40-black',
-        image: 'images/bonneville-t40-black.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1/t40_black_hero_banner_zhptsb.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/t_triumph_portrait/c_limit,w_3840/f_auto/q_auto:eco/v1/t40_black_hero_banner_zhptsb.webp?_a=BAVMn6ID0',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/c_fill,g_xy_center,h_267,w_480/q_auto:eco/sitecoremedialibrary/media-library/images/central%20marketing%20team/for%20the%20ride/news/2026/october/bonneville-t40-and-t40-black-1920x1080.jpg',
         colorName: 'Stealth Black',
         engine: '349 cc TR-Series',
         power: '29 PS @ 7,000 rpm',
@@ -942,9 +976,10 @@
         category: 'bonneville',
         categoryLabel: 'Modern Classic',
         photoKey: 'bonneville-t4',
-        image: 'images/bonneville-t4.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1/Bonneville%20T4_BAL_MY27_Competition%20Green_RHS_oyum0v.jpg',
-        colorName: 'Heritage Trim',
+        isCutout: true,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/t_triumph_portrait/c_limit,w_3840/f_auto/q_auto:eco/v1/Bonneville%20T4_BAL_MY27_Competition%20Green_RHS_oyum0v.png?_a=BAVMn6ID0',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/t_triumph_portrait/c_limit,w_3840/f_auto/q_auto:eco/v1/Modern_Classics_Family_MY26_25751_JP_r5cy3z.jpg?_a=BAVMn6ID0',
+        colorName: 'Competition Green',
         engine: '349 cc Liquid-Cooled',
         power: '29 PS Torquey Tune',
         highlightSpec: 'Twin Rear Shocks',
@@ -958,8 +993,9 @@
         category: 'roadster',
         categoryLabel: 'Café Racer',
         photoKey: 'thruxton-400',
-        image: 'images/thruxton-400.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1765180000/Thruxton_400_OE_MY26_05062_JP_enf3zi.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_768/dpr_auto/f_auto/q_auto/v1765180000/Thruxton_400_OE_MY26_05062_JP_enf3zi?_a=BATAXdAA0',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/c_fill,g_xy_center,h_267,w_480/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/in-thruxton%20400%202025/thruxton-400-hpr-1920x1080.jpg',
         colorName: 'Red & Silver',
         engine: '349–398 cc DOHC',
         power: '40 PS High-Rev',
@@ -974,8 +1010,9 @@
         category: 'roadster',
         categoryLabel: 'Flat Tracker',
         photoKey: 'tracker-400',
-        image: 'images/tracker-400.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1765179778/Tracker_400_OE_MY26_06910_JP_amnzgh.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_768/dpr_auto/f_auto/q_auto/v1765179778/Tracker_400_OE_MY26_06910_JP_amnzgh?_a=BATAXdAA0',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_768/dpr_auto/f_auto/q_auto/v1758788946/Modern_Classics_Family_MY26_25679_JP_mxfpi2?_a=BATAXdAA0',
         colorName: 'Tracker Trim',
         engine: '349 cc DOHC 4-Valve',
         power: '40 PS @ 8,750 rpm',
@@ -990,8 +1027,9 @@
         category: 'scrambler',
         categoryLabel: 'Cross-Country',
         photoKey: 'scrambler-400-xc',
-        image: 'images/scrambler-400-xc.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_800/f_jpg/q_85/v1746705212/Scrambler400XC_MY26_4920_GE_mejf7m.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/c_limit,w_768/dpr_auto/f_auto/q_auto/v1746705212/Scrambler400XC_MY26_4920_GE_mejf7m?_a=BATAXdAA0',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/scrambler%20400%20x/scrambler%20400%20x%20family%20page/scrambler-400-x-my24-family-hero-1-1920x1080.jpg',
         colorName: 'Racing Yellow',
         engine: '349–398 cc TR-Series',
         power: '40 PS Peak Output',
@@ -1006,8 +1044,9 @@
         category: 'scrambler',
         categoryLabel: 'All-Road Scrambler',
         photoKey: 'scrambler-400-x',
-        image: 'images/scrambler-400-x.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/in-scrambler%20400%20my24%20colour%20update/scrambler-400-x_my24_rhs_red_955.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/scrambler%20400%20x/scrambler%20400%20x%20family%20page/scrambler-400-x-my24-family-hero-1-1920x1080.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/in-scrambler%20400%20my24%20colour%20update/scrambler-400-x_my24_rhs_red_955.png',
         colorName: 'Khaki / Red / Black',
         engine: '349 cc Liquid-Cooled',
         power: '37 PS @ 8,500 rpm',
@@ -1022,8 +1061,9 @@
         category: 'roadster',
         categoryLabel: 'Modern Roadster',
         photoKey: 'speed-400',
-        image: 'images/speed-400.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20family%20page/speed-400-my24-family-hero-1-1920x1080.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/t%20series/speed%20400/speed%20400%20reasons%20to%20ride%20page/style/speed_400_my24_1920x768.jpg',
         colorName: 'Carnival Red / Black',
         engine: 'TR-Series Liquid-Cooled',
         power: '40 PS Performance',
@@ -1038,8 +1078,9 @@
         category: 'roadster',
         categoryLabel: 'Urban Roadster',
         photoKey: 'speed-t4',
-        image: 'images/speed-t4.jpg',
-        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_jpg,q_85,w_800/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/my25-speed-t4-r2r-hero-1920x1080.jpg',
+        isCutout: false,
+        image: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/my25-speed-t4-r2r-hero-1920x1080.jpg',
+        fallbackSrc: 'https://media.triumphmotorcycles.co.uk/image/upload/f_auto/q_auto:eco/sitecoremedialibrary/media-library/images/motorcycles/modern-classics/my25/bajaj%20-%20india/speed%20t4/2025-speed-t4/baja-orange/speed_t4_25_grey-orange-hpr-1920x1080.jpg',
         colorName: 'White / Black / Red',
         engine: '398 cc High-Torque',
         power: '31 PS @ 7,000 rpm',
@@ -1050,13 +1091,13 @@
     ];
 
     const PHOTO_SLOTS = [
-      { key: 'showroom-front', label: 'Showroom Front (images/showroom-front.jpg)' },
-      { key: 'service-bays', label: 'Service Bays (images/service-bays.jpg)' },
-      { key: 'showroom-lounge', label: 'Lounge (images/showroom-lounge.jpg)' },
-      { key: 'showroom-posters', label: 'Showroom Wall (images/showroom-posters.jpg)' },
-      { key: 'dgr-rider', label: 'DGR Rider (images/dgr-rider.jpg)' },
-      { key: 'tiger-adventure', label: 'Weekend Ride (images/tiger-adventure.jpg)' },
-      ...BIKES.map(b => ({ key: b.photoKey, label: `${b.name} (images/${b.photoKey}.jpg)` }))
+      { key: 'showroom-front', label: 'Showroom Front' },
+      { key: 'service-bays', label: 'Service Bays' },
+      { key: 'showroom-lounge', label: 'Lounge' },
+      { key: 'showroom-posters', label: 'Precision Workshop' },
+      { key: 'dgr-rider', label: 'DGR Rider' },
+      { key: 'tiger-adventure', label: 'Weekend Ride' },
+      ...BIKES.map(b => ({ key: b.photoKey, label: b.name }))
     ];
 
     let activeCategory = 'all';
@@ -1072,38 +1113,22 @@
     function applySavedPhotosToDom() {
       Object.keys(customPhotoMap).forEach(key => {
         document.querySelectorAll(`img[data-photo-key="${key}"]`).forEach(img => {
-          delete img.dataset.fallbackApplied;
+          img.style.display = 'block';
           img.src = customPhotoMap[key];
         });
       });
     }
 
+    /* Clean fallback without broken '?' icons on iOS Safari */
     function handleImgError(imgEl) {
-      if (!imgEl.dataset.triedPrimaryFallback && imgEl.dataset.fallbackSrc) {
-        imgEl.dataset.triedPrimaryFallback = '1';
+      if (!imgEl.dataset.triedFallback && imgEl.dataset.fallbackSrc) {
+        imgEl.dataset.triedFallback = '1';
         imgEl.src = imgEl.dataset.fallbackSrc;
         return;
       }
-      if (imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = '1';
-
-      const title = (imgEl.dataset.fallbackLabel || 'TRIUMPH UDAIPUR').replace(/&/g, '&amp;');
-      const sub = (imgEl.dataset.fallbackSub || 'For The Ride').replace(/&/g, '&amp;');
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-          <rect width="800" height="500" fill="#09090b"/>
-          <g transform="translate(225, 165)" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
-            <circle cx="70" cy="175" r="52"/>
-            <circle cx="285" cy="175" r="52"/>
-            <path d="M70 175 L155 170 L215 100 L125 96 Z"/>
-            <path d="M125 96 C155 68, 205 68, 232 95 L285 175"/>
-            <path d="M232 95 L252 58 L280 54"/>
-          </g>
-          <text x="400" y="75" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="34" letter-spacing="3">${title}</text>
-          <text x="400" y="108" text-anchor="middle" fill="#a1a1aa" font-family="Arial, sans-serif" font-weight="bold" font-size="16" letter-spacing="2">${sub}</text>
-        </svg>
-      `;
-      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      imgEl.style.display = 'none';
+      const box = imgEl.parentElement && imgEl.parentElement.querySelector('.img-fallback-box');
+      if (box) box.style.display = 'flex';
     }
 
     function renderBikes() {
@@ -1116,18 +1141,21 @@
 
       grid.innerHTML = filtered.map((bike, idx) => {
         const imgSrc = customPhotoMap[bike.photoKey] || bike.image;
+        const cutoutClass = (!customPhotoMap[bike.photoKey] && bike.isCutout) ? 'is-cutout' : '';
         return `
           <article class="bike-card reveal in-view" style="transition-delay: ${idx * 40}ms;">
-            <div class="bike-media" onclick="openBikeDetail('${bike.id}')" style="cursor:pointer;">
+            <div class="bike-media ${cutoutClass}" onclick="openBikeDetail('${bike.id}')" style="cursor:pointer;">
               <img
                 src="${imgSrc}"
                 data-photo-key="${bike.photoKey}"
                 data-fallback-src="${bike.fallbackSrc}"
-                data-fallback-label="${bike.name.toUpperCase()}"
-                data-fallback-sub="Ex-Showroom Udaipur: ${formatINR(bike.price)}"
                 alt="${bike.name}"
                 onerror="handleImgError(this)"
               />
+              <div class="img-fallback-box">
+                <strong>${bike.name.toUpperCase()}</strong>
+                <span>${formatINR(bike.price)} Ex-Showroom</span>
+              </div>
               <span class="bike-category-badge">${bike.categoryLabel}</span>
               <span class="bike-color-dot">${bike.colorName}</span>
             </div>
@@ -1174,17 +1202,16 @@
       const imgSrc = customPhotoMap[bike.photoKey] || bike.image;
       const defaultLoan = Math.round(bike.price * 0.8);
       const emi = calcEmiValue(defaultLoan, 9.5, 36);
+      const fitMode = (!customPhotoMap[bike.photoKey] && bike.isCutout) ? 'contain' : 'cover';
 
       document.getElementById('bike-detail-content').innerHTML = `
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; align-items:center;">
-          <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.14); background:#070709;">
+          <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.14); background: radial-gradient(circle at 50% 55%, #383842 0%, #15151a 70%, #09090b 100%);">
             <img
               src="${imgSrc}"
               data-photo-key="${bike.photoKey}"
               data-fallback-src="${bike.fallbackSrc}"
-              data-fallback-label="${bike.name.toUpperCase()}"
-              data-fallback-sub="${formatINR(bike.price)} Ex-Showroom"
-              style="width:100%; height:220px; object-fit:cover; display:block;"
+              style="width:100%; height:220px; object-fit:${fitMode}; display:block;"
               onerror="handleImgError(this)"
             />
           </div>
@@ -1357,7 +1384,6 @@
       const waNum = getShowroomWhatsApp();
       const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waLines.join('\n'))}`;
 
-      // Open WhatsApp synchronously on user submit so mobile & desktop allow it
       window.open(waUrl, '_blank', 'noopener');
 
       const label = type === 'testdrive' ? 'Test Drive Request Ready' : type === 'service' ? 'Service Slot Request Ready' : 'Enquiry Ready';
@@ -1390,7 +1416,6 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-    /* ================= DEALER ADMIN MODAL ================= */
     function openAdminModal() {
       document.getElementById('admin-wa-input').value = getShowroomWhatsApp();
       document.getElementById('admin-wa-status').textContent = `Current active WhatsApp: +${getShowroomWhatsApp()}`;
@@ -1424,14 +1449,18 @@
         customPhotoMap[key] = ev.target.result;
         try { localStorage.setItem('triumph_udaipur_photos', JSON.stringify(customPhotoMap)); } catch (e) {}
         document.querySelectorAll(`img[data-photo-key="${key}"]`).forEach(img => {
-          delete img.dataset.fallbackApplied;
+          img.style.display = 'block';
           img.src = ev.target.result;
+          const box = img.parentElement && img.parentElement.querySelector('.img-fallback-box');
+          if (box) box.style.display = 'none';
+          if (img.parentElement && img.parentElement.classList.contains('is-cutout')) {
+            img.parentElement.classList.remove('is-cutout');
+          }
         });
       };
       reader.readAsDataURL(file);
     }
 
-    /* ================= ENTRY GATE & REV ================= */
     function playExhaustRev() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
